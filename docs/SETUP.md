@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- [Claude Code](https://claude.ai/code) installed and configured
+- [Codex](https://developers.openai.com/codex) installed and configured
 - Node.js 18+ (for PDF generation and utility scripts)
 - (Optional) Go 1.21+ (for the dashboard TUI)
 
@@ -11,7 +11,7 @@
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/santifer/career-ops.git
+git clone <your-career-ops-fork-url>
 cd career-ops
 npm install
 npx playwright install chromium   # Required for PDF generation
@@ -44,25 +44,32 @@ Edit `portals.yml`:
 
 ### 5. Start using
 
-Open Claude Code in this directory:
+Open Codex in this directory:
 
 ```bash
-claude
+codex
 ```
 
 Then paste a job offer URL or description. Career-ops will automatically evaluate it, generate a report, create a tailored PDF, and track it.
+
+For headless or batch-style execution, use `codex exec`:
+
+```bash
+codex exec --cd . --sandbox workspace-write --model gpt-5.5 \
+  "Use AGENTS.md. Evaluate this job URL with career-ops: https://example.com/job"
+```
 
 ## Available Commands
 
 | Action | How |
 |--------|-----|
 | Evaluate an offer | Paste a URL or JD text |
-| Search for offers | `/career-ops scan` |
-| Process pending URLs | `/career-ops pipeline` |
-| Generate a PDF | `/career-ops pdf` |
-| Batch evaluate | `/career-ops batch` |
-| Check tracker status | `/career-ops tracker` |
-| Fill application form | `/career-ops apply` |
+| Search for offers | Ask Codex: `career-ops scan` |
+| Process pending URLs | Ask Codex: `career-ops pipeline` |
+| Generate a PDF | Ask Codex: `career-ops pdf` |
+| Batch evaluate | Ask Codex: `career-ops batch` |
+| Check tracker status | Ask Codex: `career-ops tracker` |
+| Fill application form | Ask Codex: `career-ops apply` |
 
 ## Verify Setup
 

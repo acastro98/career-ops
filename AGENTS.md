@@ -44,7 +44,7 @@ To rollback: `node update-system.mjs rollback`
 
 ## What is career-ops
 
-AI-powered, CLI-agnostic job search automation: pipeline tracking, offer evaluation, CV generation, portal scanning, batch processing. Runs on any AI coding CLI that follows the [open agent skill standard](https://agentskills.io) (Claude Code, Codex, Gemini, OpenCode, Qwen, Copilot, Kimi).
+AI-powered, CLI-agnostic job search automation: pipeline tracking, offer evaluation, CV generation, portal scanning, batch processing. This fork is Codex-first and also runs on any AI coding CLI that follows the [open agent skill standard](https://agentskills.io) (Codex, Claude Code, Gemini, OpenCode, Qwen, Copilot, Kimi).
 
 ### Main Files
 
@@ -141,8 +141,8 @@ Store any insights the user shares in `config/profile.yml` (under narrative), `m
 Once all files exist, confirm:
 > "You're all set! You can now:
 > - Paste a job URL to evaluate it
-> - Run `/career-ops scan` (or `/career-ops-scan` if using OpenCode) to search portals
-> - Run `/career-ops` to see all commands
+> - Ask me `career-ops scan` to search portals
+> - Ask me `career-ops` to see all commands
 >
 > Everything is customizable — just ask me to change anything.
 >
@@ -151,7 +151,7 @@ Once all files exist, confirm:
 Then suggest automation:
 > "Want me to scan for new offers automatically? I can set up a recurring scan every few days so you don't miss anything. Just say 'scan every 3 days' and I'll configure it."
 
-If the user accepts, use the `/loop` or `/schedule` skill (if available) to set up a recurring `/career-ops scan` (or `/career-ops-scan` if using OpenCode). If those aren't available, suggest adding a cron job or remind them to run `/career-ops scan` (or `/career-ops-scan` if using OpenCode) periodically.
+If the user accepts, use Codex automations or the available recurring-task tool to set up a recurring `career-ops scan`. If recurring tasks are not available, suggest adding a cron job or remind them to run `career-ops scan` periodically.
 
 ### Personalization
 
@@ -262,10 +262,10 @@ When spawning headless workers for batch processing, use the appropriate command
 
 | CLI | Command |
 |-----|---------|
-| Claude Code | `claude -p "prompt"` |
 | Gemini CLI | `gemini -p "prompt"` |
 | Copilot CLI | `copilot -p "prompt"` |
 | Codex | `codex exec "prompt"` |
+| Claude Code | `claude -p "prompt"` |
 | OpenCode | `opencode run "prompt"` |
 | Qwen | `qwen -p "prompt"` |
 

@@ -1,7 +1,7 @@
 {
   "name": "career-ops",
   "version": "1.7.0",
-  "description": "AI-powered job search pipeline built on Claude Code",
+  "description": "AI-powered job search pipeline built for Codex and GPT models",
   "scripts": {
     "doctor": "node doctor.mjs",
     "verify": "node verify-pipeline.mjs",
@@ -20,7 +20,8 @@
   "keywords": [
     "ai",
     "job-search",
-    "claude-code",
+    "codex",
+    "gpt",
     "career",
     "automation"
   ],

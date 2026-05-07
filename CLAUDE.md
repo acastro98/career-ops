@@ -1,2 +1,2 @@
 @AGENTS.md
-<!-- Add anything Claude Code specific that other agents don't need -->
+<!-- Legacy Claude Code compatibility wrapper. Codex reads AGENTS.md directly. -->

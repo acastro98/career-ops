@@ -1,14 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# career-ops batch runner — standalone orchestrator for claude -p workers
-# Reads batch-input.tsv, delegates each offer to a claude -p worker,
+# career-ops batch runner — standalone orchestrator for codex exec workers
+# Reads batch-input.tsv, delegates each offer to a codex exec worker,
 # tracks state in batch-state.tsv for resumability.
-#
-# NOTE: This script is Claude Code-specific. It uses claude -p with
-# --dangerously-skip-permissions and --append-system-prompt-file flags
-# that are not available in other CLIs. Multi-CLI support is out of scope
-# for now — contributions welcome.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -33,11 +28,14 @@ RETRY_FAILED=false
 START_FROM=0
 MAX_RETRIES=2
 MIN_SCORE=0
+CODEX_MODEL="${CODEX_MODEL:-}"
+CODEX_PROFILE="${CODEX_PROFILE:-}"
+CODEX_SANDBOX="${CODEX_SANDBOX:-workspace-write}"
 
 usage() {
   cat <<'USAGE'
-career-ops batch runner — process job offers in batch via claude -p workers
-Uses your default Claude model (Claude Max subscription).
+career-ops batch runner — process job offers in batch via codex exec workers
+Uses your configured Codex model. Set CODEX_MODEL=gpt-5.5 to override.
 
 Usage: batch-runner.sh [OPTIONS]
 
@@ -48,6 +46,9 @@ Options:
   --start-from N       Start from offer ID N (skip earlier IDs)
   --max-retries N      Max retry attempts per offer (default: 2)
   --min-score N        Skip PDF/tracker for offers scoring below N (default: 0 = off)
+  CODEX_MODEL          Optional Codex model override, e.g. gpt-5.5
+  CODEX_PROFILE        Optional Codex config profile
+  CODEX_SANDBOX        Codex sandbox mode (default: workspace-write)
   -h, --help           Show this help
 
 Files:
@@ -124,8 +125,8 @@ check_prerequisites() {
     exit 1
   fi
 
-  if ! command -v claude &>/dev/null; then
-    echo "ERROR: 'claude' CLI not found in PATH."
+  if ! command -v codex &>/dev/null; then
+    echo "ERROR: 'codex' CLI not found in PATH."
     exit 1
   fi
 
@@ -355,16 +356,28 @@ process_offer() {
     -e "s|{{ID}}|${esc_id}|g" \
     "$PROMPT_FILE" > "$resolved_prompt"
 
-  # Launch claude -p worker (uses default model from Claude Max subscription)
+  # Launch Codex worker. The combined prompt avoids legacy CLI-specific
+  # system-prompt flags and keeps batch execution portable.
   local exit_code=0
-  claude -p \
-    --dangerously-skip-permissions \
-    --append-system-prompt-file "$resolved_prompt" \
-    "$prompt" \
-    > "$log_file" 2>&1 || exit_code=$?
+  local worker_prompt="$BATCH_DIR/.worker-prompt-${id}.md"
+  {
+    printf '# career-ops worker instructions\n\n'
+    cat "$resolved_prompt"
+    printf '\n\n# Invocation\n\n%s\n' "$prompt"
+  } > "$worker_prompt"
+
+  local codex_cmd=(codex exec --cd "$PROJECT_DIR" --sandbox "$CODEX_SANDBOX")
+  if [[ -n "$CODEX_MODEL" ]]; then
+    codex_cmd+=(--model "$CODEX_MODEL")
+  fi
+  if [[ -n "$CODEX_PROFILE" ]]; then
+    codex_cmd+=(--profile "$CODEX_PROFILE")
+  fi
+
+  "${codex_cmd[@]}" - > "$log_file" 2>&1 < "$worker_prompt" || exit_code=$?
 
   # Cleanup resolved prompt
-  rm -f "$resolved_prompt"
+  rm -f "$resolved_prompt" "$worker_prompt"
 
   local completed_at
   completed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)

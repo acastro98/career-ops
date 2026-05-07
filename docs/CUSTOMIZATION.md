@@ -51,7 +51,7 @@ The negotiation section provides frameworks for salary discussions. Replace the 
 
 ## Hooks (Optional)
 
-Career-ops can integrate with external systems via Claude Code hooks. Example hooks:
+Career-ops can integrate with external systems via Codex lifecycle hooks. Codex can load hooks from `hooks.json` files or inline `[hooks]` tables in `config.toml`; project-local hooks live under `.codex/` and load after the project is trusted.
 
 ```json
 {
@@ -66,7 +66,7 @@ Career-ops can integrate with external systems via Claude Code hooks. Example ho
 }
 ```
 
-Save hooks in `.claude/settings.json`.
+Save project hooks in `.codex/hooks.json`, or keep personal hooks in `~/.codex/hooks.json`.
 
 ## States (templates/states.yml)
 

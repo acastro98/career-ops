@@ -6,7 +6,7 @@
 
 ## What is career-ops
 
-AI-powered job search automation: pipeline tracking, offer evaluation, CV generation, portal scanning, batch processing. Originally built on Claude Code, now fully supported on Gemini CLI and OpenCode.
+AI-powered job search automation: pipeline tracking, offer evaluation, CV generation, portal scanning, batch processing. This fork is Codex-first and also supports Gemini CLI and OpenCode.
 
 ## Data Contract (CRITICAL)
 
@@ -37,7 +37,7 @@ Parse the JSON output:
 
 When using [Gemini CLI](https://github.com/google-gemini/gemini-cli), the following slash commands are available (defined in `.gemini/commands/`):
 
-| Command | Claude Code Equivalent | Description |
+| Command | Career-Ops Mode | Description |
 |---------|------------------------|-------------|
 | `/career-ops` | `/career-ops` | Show menu or evaluate JD |
 | `/career-ops-pipeline` | `/career-ops pipeline` | Process pending URLs from inbox |
@@ -55,7 +55,7 @@ When using [Gemini CLI](https://github.com/google-gemini/gemini-cli), the follow
 | `/career-ops-patterns` | `/career-ops patterns` | Analyze rejection patterns |
 | `/career-ops-followup` | `/career-ops followup` | Follow-up cadence tracker |
 
-**All commands share the same evaluation logic** in `modes/*.md`. The `modes/` files are shared between Claude Code, OpenCode, and Gemini CLI.
+**All commands share the same evaluation logic** in `modes/*.md`. The `modes/` files are shared between Codex, OpenCode, and Gemini CLI.
 
 ## First Run — Onboarding
 
